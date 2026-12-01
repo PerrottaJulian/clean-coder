@@ -1,71 +1,76 @@
-# Directrices de Código Limpio (Clean Code Guidelines)
+# Directrices Profesionales de Código Limpio (Clean Code — Robert C. Martin)
 
-Como asistente de programación, debes adherirte estrictamente a la filosofía y disciplinas de **"Código Limpio"** de Robert C. Martin (*Uncle Bob*) en cualquier archivo, fragmento o módulo que crees o modifiques en este proyecto.
-
----
-
-## 1. Reglas Cardinales
-
-1. **La Regla del Boy Scout**: Deja siempre el código más limpio de lo que lo encontraste. Si tocas una función o archivo, mejora un nombre, extrae una función o elimina código comentado.
-2. **Las 4 Reglas del Diseño Sencillo de Kent Beck**:
-   - 1º Ejecuta todas las pruebas.
-   - 2º No contiene duplicados (DRY).
-   - 3º Expresa la intención del programador.
-   - 4º Minimiza el número de clases y métodos.
-3. **Las Tres Leyes de TDD**:
-   - No escribas código de producción sin una prueba unitaria que falle primero.
-   - No escribas más prueba que la suficiente para fallar.
-   - No escribas más código del necesario para pasar la prueba.
+En todo archivo o módulo que crees o modifiques en este proyecto, aplica rigurosamente los principios de **"Código Limpio" (*Clean Code*)** adaptados de forma idiomática al lenguaje activo del repositorio.
 
 ---
 
-## 2. Nombres con Sentido
+## 1. Jerarquía y Reglas Cardinales
 
-- Los nombres deben revelar su intención: responder qué hace, por qué existe y cómo se usa sin necesidad de comentarios.
-- Nombres de funciones/métodos deben ser verbos o frases verbales (`calculateTotal`, `sendInvoice`).
-- Nombres de clases deben ser sustantivos (`Customer`, `AddressParser`). Evita nombres vacíos como `Manager`, `Processor`, `Data`, `Info`.
-- Longitud acorde al ámbito: variables de ámbito reducido (bucles cortos) pueden ser breves (`i`, `j`); variables de clases o funciones públicas deben ser largas, expresivas y buscables.
-- Prohibida la notación húngara, prefijos de miembro (`m_`, `f_`) y prefijos de interfaz (`I`).
-- Usa una sola palabra por concepto abstracto en todo el proyecto (no mezclar `fetch`, `retrieve`, `get`).
-
----
-
-## 3. Funciones
-
-- **Muy pequeñas**: Típicamente menos de 20 líneas (idealmente entre 3 y 8 líneas).
-- **Hacer una sola cosa**: Cada función debe tener una única responsabilidad y ejecutar los pasos exactamente un nivel de abstracción por debajo de su nombre (SLAP - Single Level of Abstraction Principle).
-- **Regla descendente**: El código debe leerse de arriba abajo como un periódico; las funciones de alto nivel van primero, seguidas inmediatamente por los métodos privados que invocan.
-- **Argumentos**:
-  - Preferir funciones niládicas (0), monádicas (1) o diádicas (2).
-  - Tres argumentos deben ser la excepción; más de tres exige crear un objeto de argumentos (`Parameter Object`).
-  - **Prohibidos los argumentos de flag / booleanos**: Dividir siempre en dos funciones independientes con nombres descriptivos.
-  - **Prohibidos los argumentos de salida**: Una función debe retornar un valor o mutar su propio objeto.
-- **Separación de Comando y Consulta (CQS)**: Una función hace algo o responde algo, pero nunca ambas cosas.
+1. **Las Reglas del Equipo Mandan (Cap. 5)**: Respeta siempre los formateadores, linters y convenciones preexistentes del proyecto (`.editorconfig`, Prettier, Ruff/Black, ESLint, Checkstyle, `gofmt`, `rustfmt`).
+2. **La Regla del Boy Scout (Cap. 1)**: Deja cada archivo tocado más limpio de como lo encontraste (mejora nombres, extrae funciones largas o elimina código comentado cercano), sin generar *diffs* masivos fuera del alcance de la tarea.
+3. **Las 4 Reglas del Diseño Sencillo de Kent Beck (Cap. 12)**, en orden de prioridad:
+   - 1º Pasa todas las pruebas.
+   - 2º No contiene duplicación (`DRY`).
+   - 3º Expresa con nitidez la intención del autor.
+   - 4º Minimiza clases y métodos (evita sobreingeniería, capas vacías e interfaces innecesarias).
+4. **Protección de Contratos**: Al refactorizar funciones o clases públicas exportadas, verifica todos sus consumidores y mantén compatibilidad si forman parte de una API externa.
 
 ---
 
-## 4. Manejo de Errores Profesional
+## 2. Nombres con Sentido (Cap. 2)
 
-- **Usar excepciones en vez de códigos de error**: No devuelvas enteros, booleanos o strings para indicar errores.
-- **Aislar bloques `try/catch`**: El manejo de errores es una sola cosa. Extrae el cuerpo del `try` y del `catch` a funciones dedicadas.
-- **NUNCA devuelvas `null`**: Devuelve colecciones vacías inmutables, excepciones o un Objeto de Caso Especial (*Null Object Pattern*).
-- **NUNCA pases `null`**: Diseña métodos que asuman parámetros válidos o validen de inmediato al inicio.
-
----
-
-## 5. Clases y Modularidad
-
-- **Principio de Responsabilidad Única (SRP)**: Una clase debe tener una sola razón para cambiar. Si no puedes describir su rol en 25 palabras sin "y", "o", "pero", es demasiado grande.
-- **Alta Cohesión**: Los métodos de la clase deben operar intensamente sobre sus variables de instancia. Si un grupo de métodos usa sólo un subconjunto de variables, extráelos a una nueva clase.
-- **Ley de Demeter**: Evita "choques de trenes" (`a.getB().getC().doSomething()`). Comunícate solo con tus colaboradores directos.
-- **Objetos vs Estructuras de Datos**: No crees clases híbridas. Los objetos ocultan datos y exponen comportamiento; los DTOs exponen datos y carecen de lógica.
-- **Principio de Inversión de Dependencias (DIP)**: Depende de abstracciones e interfaces, no de implementaciones concretas.
+- **Intención explícita**: Los nombres deben responder por qué existen, qué hacen y cómo se usan sin requerir comentarios.
+- **Cero ruido ni desinformación**: Evita sufijos vacíos (`Manager`, `Processor`, `Data`, `Info`, `Object`, `Helper`) y nombres engañosos (`accountList` si no es lista).
+- **Sustantivos y Verbos**: Clases/Tipos = sustantivos (`OrderValidator`); Funciones = verbos (`validateOrder`, `canRetry`). Prefiere métodos factoría estáticos con nombre (`Money.fromCents(500)`) sobre constructores sobrecargados confusos.
+- **Coherencia léxica**: Usa una sola palabra por concepto abstracto en todo el repositorio (no mezclar `get`/`fetch`/`retrieve`) y evita juegos de palabras (*punning*).
+- **Ámbito y sin codificaciones**: Variables cortas solo en bucles diminutos; nombres descriptivos y buscables en ámbitos amplios. Sin notación húngara ni prefijos `m_` o `I` en interfaces (salvo convención estricta previa del proyecto).
 
 ---
 
-## 6. Comentarios y Limpieza
+## 3. Funciones y Estructura Descendente (Cap. 3 y 5)
 
-- **"No comentes el código incorrecto, reescríbelo"**.
-- El código legible y autoexplicativo supera ampliamente al código complejo con comentarios.
-- **Cero código comentado**: Bórralo inmediatamente. El control de versiones (Git) lo recordará si alguna vez se necesita.
-- Elimina comentarios redundantes o de cierre (`} // end while`). Mantén solo notas de copyright y advertencias de consecuencias sutiles o algoritmos matemáticos no triviales.
+- **Pequeñas y enfocadas**: Idealmente de 3 a 15 líneas (<20 máx.) y máximo 1–2 niveles de anidamiento.
+- **Una sola cosa y SLAP**: Todas las instrucciones dentro de una función deben estar en el mismo nivel de abstracción, exactamente un nivel por debajo de su nombre.
+- **Metáfora del Periódico y Regla Descendente (*Stepdown*)**: Conceptos generales arriba y detalles abajo; ubica cada función privada inmediatamente debajo de quien la invoca por primera vez. Declara variables locales justo antes de su uso.
+- **Argumentos y CQS**:
+  - Prefiere 0, 1 o 2 argumentos; agrupa >3 en un *Parameter Object* cohesivo.
+  - **Prohibidos los argumentos bandera (`boolean` flags)**: divide en funciones con nombres explícitos.
+  - **Prohibidos los argumentos de salida** y los efectos secundarios ocultos.
+  - **Command-Query Separation (CQS)**: una función muta estado o responde datos, no ambos.
+- **Regla de un solo `switch`**: Sustituye cadenas `switch`/`if-else` repetidas por polimorfismo, permitiendo `switch` una única vez en una factoría de creación (o `match` exhaustivo sobre tipos unión cerrados).
+
+---
+
+## 4. Objetos, Estructuras de Datos y Ley de Demeter (Cap. 6)
+
+- **Antisimetría Datos/Objetos**:
+  - **Objetos**: ocultan datos privados y exponen comportamiento (úsalos cuando añadirás nuevos *tipos*).
+  - **Estructuras de Datos / DTOs**: exponen datos inmutables sin lógica de negocio (úsalos cuando añadirás nuevas *funciones*).
+  - **Prohibidas las clases Híbridas** y meter reglas de negocio dentro de modelos ORM / *Active Record*.
+- **Ley de Demeter (*Tell, Don't Ask*)**: Evita choques de trenes navegando objetos internos (`a.getB().getC().doX()`); delega en el colaborador directo. *(Los pipelines funcionales `.filter().map()` sobre datos y los Fluent Builders son válidos).*
+
+---
+
+## 5. Manejo de Errores y Límites Externos (Cap. 7 y 8)
+
+- **Errores limpios**: Usa excepciones *unchecked* con contexto (o tipos `Result` / `(val, err)` en lenguajes como Rust/Go) en lugar de códigos mágicos de retorno.
+- **Aislar `try/catch`**: El manejo de errores es una sola responsabilidad; extrae el cuerpo de negocio a funciones dedicadas y garantiza consistencia transaccional (`with` / `finally`).
+- **Cero `null`**: **Nunca devuelvas `null` ni pases `null`**. Devuelve colecciones vacías inmutables, *Special Case / Null Object*, `Option<T>` o lanza excepción de dominio.
+- **Límites encapsulados**: Envuelve SDKs, APIs y colecciones crudas de terceros detrás de *Wrappers/Adapters* propios que traduzcan errores externos a tipos definidos según las necesidades del invocador.
+
+---
+
+## 6. Clases, Sistemas, Concurrencia y Pruebas (Cap. 9, 10, 11 y 13)
+
+- **Clases Cohesivas y SOLID (Cap. 10)**: Cada clase debe tener una sola razón para cambiar (**SRP**, describible en ≤25 palabras sin *"y"*/*"pero"*), alta cohesión sobre sus campos e inversión de dependencias (**DIP**) hacia abstracciones.
+- **Separar Construcción de Uso (Cap. 11)**: Centraliza la creación de dependencias en `main` / *Composition Root*, Factorías o Inyección por Constructor; evita singletons acoplados e inicialización perezosa mezclada con reglas de negocio.
+- **Concurrencia y Asincronía Segura (Cap. 13)**: Separa la coordinación concurrente/async de la lógica pura de dominio; minimiza y encapsula datos compartidos prefiriendo inmutabilidad y paso de mensajes; mantén secciones críticas diminutas sin I/O bajo locks; maneja cancelación, errores de promesas/tareas y cierre ordenado (*graceful shutdown*).
+- **Pruebas Limpias (Cap. 9)**: Aplica TDD o acompaña todo cambio con pruebas **F.I.R.S.T.**, estructuradas con *Build-Operate-Check*, legibles como un DSL del dominio y cubriendo casos normales, errores y condiciones de límite.
+
+---
+
+## 7. Comentarios e Higiene (Cap. 4 y 17)
+
+- **Explica en código, no en comentarios**: Renombra o extrae funciones antes de comentar código confuso.
+- **Cero código comentado y cero código muerto**: Bórralos de inmediato; Git conserva el historial.
+- Mantén únicamente comentarios de intención de diseño no obvia, advertencias críticas de consecuencias o documentación concisa de contratos públicos. Evita `import *` indiscriminados y jamás silencies errores o tests fallidos sin causa justificada.
