@@ -55,7 +55,7 @@ clean-coder-skill/
 ### 1. Instalar las Skills
 Copia las carpetas `clean-coder/` y `clean-code-standards/` dentro de:
 - **Por proyecto**: `<tu-proyecto>/.agents/skills/`
-- **Global (Antigravity)**: `~/.gemini/antigravity/skills/`
+- **Global (Antigravity)**: `~/.gemini/config/skills/`
 
 ### 2. Auditar o refactorizar un proyecto existente (`clean-coder`)
 Pide al agente:
@@ -74,7 +74,7 @@ Ejecuta el instalador idempotente sobre cualquier proyecto (preserva reglas prev
 # Instalar en AGENTS.md en la raíz del proyecto
 python clean-code-standards/scripts/install_rules.py <ruta_del_proyecto>
 
-# O instalar como GEMINI.md / regla modular .agents/rules/clean-code.md / global ~/.gemini/GEMINI.md
+# O instalar como GEMINI.md / regla modular .agents/rules/clean-code.md / global ~/.gemini/config/AGENTS.md
 python clean-code-standards/scripts/install_rules.py <ruta_del_proyecto> --format gemini
 python clean-code-standards/scripts/install_rules.py <ruta_del_proyecto> --format modular
 python clean-code-standards/scripts/install_rules.py --global

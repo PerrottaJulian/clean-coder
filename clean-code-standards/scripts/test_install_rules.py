@@ -40,7 +40,7 @@ class InstallRulesTests(unittest.TestCase):
         modular = resolve_destination(proj, "modular", "workspace")
         global_dest = resolve_destination(proj, "agents", "global")
         self.assertEqual(modular.parts[-3:], (".agents", "rules", "clean-code.md"))
-        self.assertEqual(global_dest, Path.home() / ".gemini" / "GEMINI.md")
+        self.assertEqual(global_dest, Path.home() / ".gemini" / "config" / "AGENTS.md")
 
 
 if __name__ == "__main__":

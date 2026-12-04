@@ -97,7 +97,7 @@ Una *Skill* se carga bajo demanda; para garantizar que el agente aplique automá
    python "<ruta_a_clean-code-standards>/scripts/install_rules.py" "<ruta_del_proyecto>"
    ```
    - Por defecto crea o actualiza de forma segura `AGENTS.md` en la raíz del proyecto (si ya existe un `AGENTS.md` del usuario, inserta o actualiza únicamente la sección delimitada de Clean Code sin borrar sus reglas previas).
-   - Opciones soportadas: `--format gemini` (`GEMINI.md`), `--format modular` (`.agents/rules/clean-code.md`) o `--global` (instala en `~/.gemini/GEMINI.md` para todos los proyectos del usuario en Antigravity).
+   - Opciones soportadas: `--format gemini` (`GEMINI.md`), `--format modular` (`.agents/rules/clean-code.md`) o `--global` (instala en `~/.gemini/config/AGENTS.md` para todos los proyectos del usuario en Antigravity).
 2. **Instalación manual**:
    Copia el contenido de [resources/AGENTS.md](./resources/AGENTS.md) a `AGENTS.md`, `GEMINI.md` o `.agents/rules/clean-code.md` en el repositorio.
 

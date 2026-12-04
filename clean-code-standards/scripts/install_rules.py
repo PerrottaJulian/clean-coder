@@ -23,7 +23,7 @@ def template_path() -> Path:
 
 def resolve_destination(project_dir: Path, fmt: str, scope: str) -> Path:
     if scope == "global":
-        return Path.home() / ".gemini" / "GEMINI.md"
+        return Path.home() / ".gemini" / "config" / "AGENTS.md"
     return project_dir.resolve() / FORMAT_PATHS[fmt]
 
 
@@ -67,7 +67,7 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         action="store_const",
         const="global",
         default="workspace",
-        help="Instalar globalmente en ~/.gemini/GEMINI.md.",
+        help="Instalar globalmente en ~/.gemini/config/AGENTS.md.",
     )
     return parser.parse_args(argv)
 
